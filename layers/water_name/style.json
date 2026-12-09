@@ -21,7 +21,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -68,7 +68,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",

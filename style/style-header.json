@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "name": "OSM OpenMapTiles",
+  "name": "osm",
   "id": "openmaptiles",
   "center": [
     0,

@@ -346,7 +346,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",

@@ -7,8 +7,26 @@
     }
   },
   "styles": {
-    "OSM OpenMapTiles": {
+    "osm": {
       "style": "style.json",
+      "tilejson": {
+        "type": "overlay"
+      }
+    },
+    "gozar": {
+      "style": "gozar.json",
+      "tilejson": {
+        "type": "overlay"
+      }
+    },
+    "gozar-light": {
+      "style": "gozar-light.json",
+      "tilejson": {
+        "type": "overlay"
+      }
+    },
+    "gozar-dark": {
+      "style": "gozar-dark.json",
       "tilejson": {
         "type": "overlay"
       }
