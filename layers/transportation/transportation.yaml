@@ -205,13 +205,31 @@ layer:
     surface:
       description: |
           Values of [`surface`](https://wiki.openstreetmap.org/wiki/Key:surface) tag devided into 2 groups `paved` (paved, asphalt, cobblestone, concrete, concrete:lanes, concrete:plates, metal, paving_stones, sett, unhewn_cobblestone, wood) and `unpaved` (unpaved, compacted, dirt, earth, fine_gravel, grass, grass_paver, gravel, gravel_turf, ground, ice, mud, pebblestone, salt, sand, snow, woodchips, rock, clay, laterite).
+          Untagged motorway through residential (and their link roads) default to `paved`; untagged service, track, and paths default to `unpaved`.
       values:
       - paved
       - unpaved
+    lanes:
+      description: |
+          Total number of lanes on the way. Taken from [`lanes`](https://wiki.openstreetmap.org/wiki/Key:lanes),
+          or the sum of `lanes:forward` and `lanes:backward`, with highway-class defaults when untagged
+          (links/service/paths = 1, motorway through residential = 2). Present from zoom 12+.
+    lanes_forward:
+      description: |
+          Number of lanes in the way direction from [`lanes:forward`](https://wiki.openstreetmap.org/wiki/Key:lanes:forward). Present from zoom 12+.
+    lanes_backward:
+      description: |
+          Number of lanes against the way direction from [`lanes:backward`](https://wiki.openstreetmap.org/wiki/Key:lanes:backward). Present from zoom 12+.
+    lane_markings:
+      description: |
+          Whether painted lane markings should be shown. `1` when markings are present or defaulted on,
+          `0` when absent. Based on [`lane_markings`](https://wiki.openstreetmap.org/wiki/Key:lane_markings)
+          with defaults for motorway through tertiary when lanes ≥ 2. Present from zoom 12+.
+      values: [0, 1]
   datasource:
     geometry_field: geometry
     srid: 900913
-    query: (SELECT geometry, class, subclass, network, oneway, ramp, brunnel, service, access, toll, expressway, layer, level, indoor, bicycle, foot, horse, mtb_scale, official, surface FROM layer_transportation(!bbox!, z(!scale_denominator!))) AS t
+    query: (SELECT geometry, class, subclass, network, oneway, ramp, brunnel, service, access, toll, expressway, layer, level, indoor, bicycle, foot, horse, mtb_scale, official, surface, lanes, lanes_forward, lanes_backward, lane_markings FROM layer_transportation(!bbox!, z(!scale_denominator!))) AS t
 schema:
   - ./network_type.sql
   - ./class.sql

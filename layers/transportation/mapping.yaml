@@ -205,6 +205,22 @@ surface_field: &surface
   key: surface
   name: surface
   type: string
+lanes_field: &lanes
+  key: lanes
+  name: lanes
+  type: integer
+lanes_forward_field: &lanes_forward
+  key: lanes:forward
+  name: lanes_forward
+  type: integer
+lanes_backward_field: &lanes_backward
+  key: lanes:backward
+  name: lanes_backward
+  type: integer
+lane_markings_field: &lane_markings
+  key: lane_markings
+  name: lane_markings
+  type: string
 expressway_field: &expressway
   key: expressway
   name: expressway
@@ -260,6 +276,10 @@ tables:
     - *operator
     - *informal
     - *surface
+    - *lanes
+    - *lanes_forward
+    - *lanes_backward
+    - *lane_markings
     - *expressway
     mapping:
       highway:

@@ -58,6 +58,48 @@ $$ LANGUAGE SQL IMMUTABLE
                 STRICT
                 PARALLEL SAFE;
 
+-- Resolve total lane count from OSM tags with highway-class defaults.
+CREATE OR REPLACE FUNCTION lane_count(highway text,
+                                      lanes integer,
+                                      lanes_forward integer,
+                                      lanes_backward integer,
+                                      is_oneway integer) RETURNS integer AS
+$$
+SELECT CASE
+           WHEN lanes IS NOT NULL AND lanes > 0 THEN LEAST(lanes, 16)
+           WHEN COALESCE(lanes_forward, 0) + COALESCE(lanes_backward, 0) > 0
+               THEN LEAST(COALESCE(lanes_forward, 0) + COALESCE(lanes_backward, 0), 16)
+           WHEN is_oneway <> 0 AND lanes_forward IS NOT NULL AND lanes_forward > 0
+               THEN LEAST(lanes_forward, 16)
+           WHEN highway IN (
+               'motorway_link', 'trunk_link', 'primary_link', 'secondary_link', 'tertiary_link',
+               'service', 'track', 'path', 'footway', 'cycleway', 'pedestrian', 'steps',
+               'bridleway', 'corridor'
+           ) THEN 1
+           WHEN highway IN (
+               'motorway', 'trunk', 'primary', 'secondary', 'tertiary',
+               'unclassified', 'residential', 'living_street', 'road'
+           ) THEN 2
+           ELSE 1
+       END;
+$$ LANGUAGE SQL IMMUTABLE
+                PARALLEL SAFE;
+
+-- 1 = show lane markings, 0 = hide. Explicit lane_markings tag wins.
+CREATE OR REPLACE FUNCTION lane_markings_value(highway text,
+                                               lane_markings text,
+                                               lanes integer) RETURNS integer AS
+$$
+SELECT CASE
+           WHEN lane_markings IN ('no', 'false', '0') THEN 0
+           WHEN lane_markings IN ('yes', 'true', '1') THEN 1
+           WHEN lanes IS NULL OR lanes < 2 THEN 0
+           WHEN highway IN ('motorway', 'trunk', 'primary', 'secondary', 'tertiary') THEN 1
+           ELSE 0
+       END;
+$$ LANGUAGE SQL IMMUTABLE
+                PARALLEL SAFE;
+
 -- Determine which transportation features are shown at zoom 12
 CREATE OR REPLACE FUNCTION transportation_filter_z12(highway text, construction text) RETURNS boolean AS
 $$

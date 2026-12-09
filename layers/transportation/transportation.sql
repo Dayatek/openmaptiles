@@ -31,7 +31,11 @@ CREATE OR REPLACE FUNCTION layer_transportation(bbox geometry, zoom_level int)
                 horse      text,
                 mtb_scale  text,
                 official   int,
-                surface    text
+                surface    text,
+                lanes      int,
+                lanes_forward int,
+                lanes_backward int,
+                lane_markings int
             )
 AS
 $$
@@ -79,7 +83,11 @@ SELECT osm_id,
                 END
             ELSE NULL
        END AS official,
-       NULLIF(surface, '') AS surface
+       NULLIF(surface, '') AS surface,
+       lanes,
+       lanes_forward,
+       lanes_backward,
+       lane_markings
 FROM (
          -- etldoc: osm_transportation_merge_linestring_gen_z4 -> layer_transportation:z4
          SELECT osm_id,
@@ -111,6 +119,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z4
          WHERE zoom_level = 4
@@ -146,6 +158,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z5
          WHERE zoom_level = 5
@@ -181,6 +197,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z6
          WHERE zoom_level = 6
@@ -216,6 +236,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z7
          WHERE zoom_level = 7
@@ -251,6 +275,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z8
          WHERE zoom_level = 8
@@ -286,6 +314,10 @@ FROM (
                 operator,
                 informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z9
          WHERE zoom_level = 9
@@ -321,6 +353,10 @@ FROM (
                 operator,
                 informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z10
          WHERE zoom_level = 10
@@ -356,6 +392,10 @@ FROM (
                 operator,
                 informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z11
          WHERE zoom_level = 11
@@ -395,7 +435,28 @@ FROM (
                 mtb_scale,
                 hl.operator,
                 hl.informal,
-                surface_value(COALESCE(NULLIF(surface, ''), tracktype)) AS "surface",
+                COALESCE(
+                    surface_value(COALESCE(NULLIF(surface, ''), tracktype)),
+                    CASE
+                        WHEN hl.highway IN (
+                            'motorway', 'trunk', 'primary', 'secondary', 'tertiary',
+                            'unclassified', 'residential', 'living_street', 'road',
+                            'motorway_link', 'trunk_link', 'primary_link', 'secondary_link', 'tertiary_link'
+                        ) THEN 'paved'
+                        WHEN hl.highway IN (
+                            'service', 'track', 'path', 'footway', 'cycleway', 'pedestrian',
+                            'steps', 'bridleway', 'corridor'
+                        ) THEN 'unpaved'
+                    END
+                ) AS "surface",
+                lane_count(hl.highway, hl.lanes, hl.lanes_forward, hl.lanes_backward, hl.is_oneway) AS lanes,
+                NULLIF(hl.lanes_forward, 0) AS lanes_forward,
+                NULLIF(hl.lanes_backward, 0) AS lanes_backward,
+                lane_markings_value(
+                    hl.highway,
+                    hl.lane_markings,
+                    lane_count(hl.highway, hl.lanes, hl.lanes_forward, hl.lanes_backward, hl.is_oneway)
+                ) AS lane_markings,
                 hl.z_order
          FROM osm_highway_linestring hl
          LEFT OUTER JOIN osm_transportation_name_network n ON hl.osm_id = n.osm_id
@@ -450,6 +511,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_railway_linestring_gen_z8
          WHERE zoom_level = 8
@@ -488,6 +553,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_railway_linestring_gen_z9
          WHERE zoom_level = 9
@@ -526,6 +595,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_railway_linestring_gen_z10
          WHERE zoom_level = 10
@@ -563,6 +636,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_railway_linestring_gen_z11
          WHERE zoom_level = 11
@@ -600,6 +677,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_railway_linestring_gen_z12
          WHERE zoom_level = 12
@@ -638,6 +719,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_railway_linestring
          WHERE zoom_level = 13
@@ -676,6 +761,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_aerialway_linestring_gen_z12
          WHERE zoom_level = 12
@@ -712,6 +801,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_aerialway_linestring
          WHERE zoom_level >= 13
@@ -747,6 +840,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_shipway_linestring_gen_z4
          WHERE zoom_level = 4
@@ -782,6 +879,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_shipway_linestring_gen_z5
          WHERE zoom_level = 5
@@ -817,6 +918,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_shipway_linestring_gen_z6
          WHERE zoom_level = 6
@@ -852,6 +957,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_shipway_linestring_gen_z7
          WHERE zoom_level = 7
@@ -887,6 +996,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_shipway_linestring_gen_z8
          WHERE zoom_level = 8
@@ -922,6 +1035,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_shipway_linestring_gen_z9
          WHERE zoom_level = 9
@@ -957,6 +1074,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_shipway_linestring_gen_z10
          WHERE zoom_level = 10
@@ -992,6 +1113,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_shipway_linestring_gen_z11
          WHERE zoom_level = 11
@@ -1027,6 +1152,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_shipway_linestring_gen_z12
          WHERE zoom_level = 12
@@ -1063,6 +1192,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_shipway_linestring
          WHERE zoom_level >= 13
@@ -1106,6 +1239,10 @@ FROM (
                 NULL AS operator,
                 NULL AS informal,
                 NULL AS surface,
+                NULL::int AS lanes,
+                NULL::int AS lanes_forward,
+                NULL::int AS lanes_backward,
+                NULL::int AS lane_markings,
                 z_order
          FROM osm_highway_polygon
               -- We do not want underground pedestrian areas for now
