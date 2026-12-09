@@ -32,7 +32,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -103,7 +103,7 @@
           ]
         }
       },
-      "order": 245
+      "order": 240
     },
     {
       "id": "Village labels",
@@ -132,7 +132,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -164,7 +164,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
         "text-halo-width": 1.2
       },
-      "order": 251
+      "order": 246
     },
     {
       "id": "Town labels",
@@ -194,7 +194,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -230,7 +230,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
         "text-halo-width": 1.2
       },
-      "order": 252
+      "order": 247
     },
     {
       "id": "State labels",
@@ -265,7 +265,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -298,7 +298,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.7)",
         "text-halo-width": 0.8
       },
-      "order": 253
+      "order": 248
     },
     {
       "id": "City labels",
@@ -353,7 +353,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -400,7 +400,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
         "text-halo-width": 1
       },
-      "order": 254
+      "order": 249
     },
     {
       "id": "Capital city labels",
@@ -452,7 +452,7 @@
           ]
         ],
         "text-anchor": "bottom",
-        "text-field": "{name:en}",
+        "text-field": "{name}",
         "text-font": [
           "Open Sans Semibold",
           "Noto Sans Regular"
@@ -493,7 +493,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
         "text-halo-width": 1.2
       },
-      "order": 255
+      "order": 250
     },
     {
       "id": "Country labels",
@@ -524,7 +524,7 @@
             "rank"
           ]
         ],
-        "text-field": "{name:en}",
+        "text-field": "{name}",
         "text-font": [
           "Open Sans Semibold",
           "Noto Sans Bold"
@@ -602,7 +602,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
         "text-halo-width": 0.8
       },
-      "order": 256
+      "order": 251
     }
   ]
 }

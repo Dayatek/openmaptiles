@@ -66,7 +66,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -212,7 +212,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -290,7 +290,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -365,7 +365,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -432,7 +432,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -506,7 +506,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -582,7 +582,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -660,7 +660,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -746,7 +746,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -833,7 +833,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -902,7 +902,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -986,7 +986,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1096,7 +1096,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1243,7 +1243,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1316,7 +1316,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1392,7 +1392,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1471,7 +1471,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1555,7 +1555,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1617,7 +1617,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1690,7 +1690,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1772,7 +1772,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1838,7 +1838,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1881,7 +1881,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 246
+      "order": 241
     },
     {
       "id": "Zoo",
@@ -1918,7 +1918,7 @@
           "coalesce",
           [
             "get",
-            "name:en"
+            "name"
           ],
           [
             "get",
@@ -1959,7 +1959,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 248
+      "order": 243
     }
   ]
 }
